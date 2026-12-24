@@ -86,6 +86,14 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(18,11,46,.78);ba
 .recover h2{color:#1a0530}.recover .lead{color:#3b0d2a}
 .recover .row{display:flex;flex-wrap:wrap;gap:12px}
 .recover .btn.b-dark{background:#1a0530}
+.how{margin:0 0 22px;padding:0;list-style:none;counter-reset:h;display:grid;gap:10px;color:#2a0820;font-size:17px}
+.how li{counter-increment:h;position:relative;padding:3px 0 0 44px;min-height:30px}
+.how li::before{content:counter(h);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:#1a0530;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:460px;justify-self:center}
+.duo figure{margin:0;text-align:center}
+.duo img{width:100%;aspect-ratio:9/19;object-fit:cover;object-position:top;border-radius:26px;border:4px solid #1a0530;box-shadow:0 30px 60px -20px rgba(26,5,48,.8);display:block}
+.duo figure:last-child{transform:translateY(28px)}
+.duo figcaption{font-weight:800;color:#1a0530;margin-top:10px}
 .box{background:#1a0530;color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 30px 60px -20px rgba(26,5,48,.7)}
 .box label{display:block;font-weight:700;font-size:14px;color:var(--mut);margin-bottom:6px}
 .box input,.box textarea{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px "M PLUS Rounded 1c";padding:12px 14px;margin-bottom:14px}
@@ -203,17 +211,20 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
 <section class="band recover" id="contrasena">
   <div class="wrap">
     <div>
-      <h2>¿Olvidaste tu contraseña? Recupérala aquí</h2>
-      <p class="lead">Escribe el correo de tu cuenta y te enviaremos un código para restablecerla. ¿No sabes cómo hacerlo? Mira los videotutoriales.</p>
+      <h2>Tu cuenta Nexora: créala o recupérala en segundos</h2>
+      <p class="lead">Crea tu cuenta gratis para guardar tus listas, favoritos y progreso en todos tus dispositivos. ¿Olvidaste tu contraseña? Recupérala desde la app:</p>
+      <ol class="how">
+        <li>Abre la app y entra en <b>Perfil</b>.</li>
+        <li>Toca <b>Iniciar sesión</b> y luego <b>¿Olvidaste tu contraseña?</b></li>
+        <li>Escribe el correo de tu cuenta y toca <b>Enviar código</b>.</li>
+        <li>Usa el código que llega a tu correo para crear una contraseña nueva.</li>
+      </ol>
       <div class="row"><a class="btn b-yt" id="ytLink" href="#">Ver en YouTube</a><a class="btn b-dark" id="ttLink" href="#">Ver en TikTok</a></div>
     </div>
-    <form class="box" id="recForm" novalidate>
-      <h3>Recuperar mi contraseña</h3>
-      <label for="recMail">Correo de tu cuenta</label>
-      <input id="recMail" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
-      <button class="btn b-pink" type="submit" style="width:100%">Enviar código</button>
-      <p class="note" id="recMsg">Solo desde la app o esta página oficial.</p>
-    </form>
+    <div class="duo" aria-label="Pantallas de cuenta de la app">
+      <figure><img src="assets/s-registro.webp" alt="Pantalla Crear cuenta de la app" loading="lazy"><figcaption>Crear cuenta</figcaption></figure>
+      <figure><img src="assets/s-recuperar.webp" alt="Pantalla ¿Olvidaste tu contraseña? de la app" loading="lazy"><figcaption>Recuperar contraseña</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -296,7 +307,7 @@ const CONFIG = {
   ],
   paypal: "https://paypal.me/EdwardAlvarado285",
   nequi: "324 169 5286",
-  shots: [["s-inicio","Inicio"],["s-vistos","Más vistos y Latino"],["s-ficha","Ficha del anime"],["s-idioma","Elige cómo verlo"],["s-buscar","Buscar por categoría"],["s-notif","Notificaciones"],["s-descargas","Descargas"],["s-perfil","Perfil"],["s-ajustes","Ajustes"]]
+  shots: [["s-inicio","Inicio"],["s-vistos","Más vistos y Latino"],["s-ficha","Ficha del anime"],["s-idioma","Elige cómo verlo"],["s-buscar","Buscar por categoría"],["s-notif","Notificaciones"],["s-descargas","Descargas"],["s-perfil","Perfil"],["s-ajustes","Ajustes"],["s-registro","Crear cuenta"],["s-recuperar","Recuperar contraseña"]]
 };
 /* ============================================================== */
 
@@ -346,11 +357,6 @@ $("#mailTxt").textContent = CONFIG.email;
 $("#ppTxt").textContent = CONFIG.paypal.replace(/^https?:\/\//, ""); $("#ppLink").href = CONFIG.paypal;
 $("#nqTxt").textContent = CONFIG.nequi; $("#nqCopy").onclick = () => copy(CONFIG.nequi.replace(/\s/g, ""), "Número de Nequi copiado");
 $("#copyMail").onclick = () => copy(CONFIG.email, "Correo copiado");
-$("#recForm").addEventListener("submit", e => {
-  e.preventDefault(); const v = $("#recMail").value.trim(), m = $("#recMsg");
-  if (!/^\S+@\S+\.\S+$/.test(v)) { m.textContent = "Escribe un correo válido."; m.className = "note"; return; }
-  m.textContent = "Solicitud lista. Si el correo está registrado, recibirás el código en tu bandeja (revisa también spam)."; m.className = "note ok";
-});
 $("#msgForm").addEventListener("submit", e => {
   e.preventDefault(); const t = $("#mText").value.trim();
   if (!t) { $("#msgNote").textContent = "Escribe primero tu mensaje."; return; }
