@@ -111,7 +111,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(18,11,46,.78);ba
 .dev .meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .dev .meta span{font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
 .dev ul{list-style:none;padding:0;margin:0;color:var(--mut);font-size:15px;display:grid;gap:4px}
-.dev .btn{width:100%;margin-top:auto}
+.dev .btn{width:100%}.dev .btn:first-of-type{margin-top:auto}
 .dev .code{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;width:100%;padding:10px;border-radius:16px;background:rgba(0,0,0,.25);border:1px dashed var(--c)}
 .dev .code small{color:var(--mut);font-size:13px;flex-basis:100%}.dev .code b{font:400 24px "Dela Gothic One";letter-spacing:.12em;color:var(--c)}
 .dev .code button{min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--c);color:#12082e;font:800 14px "M PLUS Rounded 1c";cursor:pointer}
@@ -303,7 +303,7 @@ const CONFIG = {
   platforms: [
     {id:"android",name:"Android",cls:"b-and",ver:"1.0.6",fmt:"APK",os:"Android 7.0 o posterior",arch:"ARM64 / ARMv7",net:"Wi-Fi o datos",url:"https://www.mediafire.com/file/pks66uk94mmzd9k/AnimesNexoraPlus-v1.0.6.apk/file",note:"Para móviles y tablets."},
     {id:"tv",name:"Android TV",cls:"b-tv",ver:"1.0.6",fmt:"APK",os:"Android TV 9 o Google TV",arch:"ARM64 / ARMv7",net:"Wi-Fi o cable",url:"https://www.mediafire.com/file/pks66uk94mmzd9k/AnimesNexoraPlus-v1.0.6.apk/file",note:"Instala con la app Downloader y el código de abajo.",tv:true},
-    {id:"windows",name:"Windows",cls:"b-win",ver:"1.0.6",fmt:"EXE",os:"Windows 10 o 11 (64 bits)",arch:"x86_64 / AMD64",net:"Internet estable",url:"https://www.mediafire.com/file/y8kvjoj9qvkeqbd/AnimesNexoraPlus-PC-Instalador-v1.0.6.exe/file",note:"Requiere DirectX 11 y una gráfica compatible."}
+    {id:"windows",name:"Windows",cls:"b-win",ver:"1.0.6",fmt:"EXE",os:"Windows 10 o 11 (64 bits)",arch:"x86_64 / AMD64",net:"Internet estable",url:"https://www.mediafire.com/file/y8kvjoj9qvkeqbd/AnimesNexoraPlus-PC-Instalador-v1.0.6.exe/file",label:"64 bits",alt:{label:"32 bits",url:"https://www.mediafire.com/file/359c1y5l9msm5y3/AnimesNexoraPlus-PC-32bits-v1.0.6.exe/file"},note:"Requiere DirectX 11 y una gráfica compatible."}
   ],
   paypal: "https://paypal.me/EdwardAlvarado285",
   nequi: "324 169 5286",
@@ -332,7 +332,7 @@ const ART = {
   windows:'<svg viewBox="0 0 190 130"><rect x="22" y="4" width="146" height="96" rx="10" fill="#0b0620" stroke="#fff" stroke-width="3"/><rect x="30" y="12" width="130" height="80" rx="5" fill="url(#gw)"/><path d="M6 106h178l-10 18H16z" fill="#fff"/><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d7cff"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient></defs><path d="M85 36l22 16-22 16z" fill="#fff"/></svg>'
 };
 const COL = {android:"#1fd99a", tv:"#9b6bff", windows:"#4d7cff"};
-const PERKS = {android:["Para móviles y tablets","Descarga episodios y míralos sin internet"], tv:["Android TV y Google TV","Instálala con la app Downloader"], windows:["Windows 10 y 11 (64 bits)","Pantalla grande y teclado"]};
+const PERKS = {android:["Para móviles y tablets","Descarga episodios y míralos sin internet"], tv:["Android TV y Google TV","Instálala con la app Downloader"], windows:["Windows 10 y 11","Versiones de 64 y 32 bits"]};
 const ua = navigator.userAgent, mine = /Android/i.test(ua) ? "android" : /Win/i.test(ua) ? "windows" : "";
 $("#devs").innerHTML = P.map(p => `<article class="dev${p.id === mine ? " hit" : ""}" id="d-${esc(p.id)}" style="--c:${COL[p.id]}"><div>
   <div class="art">${ART[p.id]}</div>
@@ -340,7 +340,7 @@ $("#devs").innerHTML = P.map(p => `<article class="dev${p.id === mine ? " hit" :
   <div class="meta"><span>v${esc(p.ver)}</span><span>${esc(p.fmt)}</span></div>
   <ul>${(PERKS[p.id] || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
   ${p.tv ? `<div class="code"><small>Código Downloader</small><b>${esc(CONFIG.downloaderCode)}</b><button type="button" id="cpc">Copiar</button></div>` : ""}
-  <a class="btn ${p.cls}" href="${esc(p.url)}" target="_blank" rel="noopener">${ICON[p.id]}Descargar ${esc(p.fmt)}</a>
+  <a class="btn ${p.cls}" href="${esc(p.url)}" target="_blank" rel="noopener">${ICON[p.id]}Descargar ${p.label ? esc(p.label) : esc(p.fmt)}</a>${p.alt ? `<a class="btn b-ghost" style="width:100%" href="${esc(p.alt.url)}" target="_blank" rel="noopener">${ICON[p.id]}Descargar ${esc(p.alt.label)}</a><small class="note" style="margin:0">¿No sabes cuál? Casi todos los PC actuales son de 64 bits.</small>` : ""}
 </div></article>`).join("");
 $("#cpc").onclick = () => copy(CONFIG.downloaderCode, "Código copiado");
 $("#plats").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); const d = $("#d-" + a.dataset.go); d.scrollIntoView({behavior: "smooth", block: "center"}); d.animate([{transform: "scale(1)"}, {transform: "scale(1.04)"}, {transform: "scale(1)"}], 600); });
