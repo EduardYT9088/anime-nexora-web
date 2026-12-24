@@ -301,9 +301,9 @@ const CONFIG = {
   tiktok: "https://www.tiktok.com/",
   downloaderCode: "000000",
   platforms: [
-    {id:"android",name:"Android",cls:"b-and",ver:"1.0.6",fmt:"APK",os:"Android 7.0 o posterior",arch:"ARM64 / ARMv7",net:"Wi-Fi o datos",url:"#",note:"Para móviles y tablets."},
-    {id:"tv",name:"Android TV",cls:"b-tv",ver:"1.0.6",fmt:"APK",os:"Android TV 9 o Google TV",arch:"ARM64 / ARMv7",net:"Wi-Fi o cable",url:"#",note:"Instala con la app Downloader y el código de abajo.",tv:true},
-    {id:"windows",name:"Windows",cls:"b-win",ver:"1.0.0",fmt:"EXE",os:"Windows 10 o 11 (64 bits)",arch:"x86_64 / AMD64",net:"Internet estable",url:"#",note:"Requiere DirectX 11 y una gráfica compatible."}
+    {id:"android",name:"Android",cls:"b-and",ver:"1.0.6",fmt:"APK",os:"Android 7.0 o posterior",arch:"ARM64 / ARMv7",net:"Wi-Fi o datos",url:"https://www.mediafire.com/file/pks66uk94mmzd9k/AnimesNexoraPlus-v1.0.6.apk/file",note:"Para móviles y tablets."},
+    {id:"tv",name:"Android TV",cls:"b-tv",ver:"1.0.6",fmt:"APK",os:"Android TV 9 o Google TV",arch:"ARM64 / ARMv7",net:"Wi-Fi o cable",url:"https://www.mediafire.com/file/pks66uk94mmzd9k/AnimesNexoraPlus-v1.0.6.apk/file",note:"Instala con la app Downloader y el código de abajo.",tv:true},
+    {id:"windows",name:"Windows",cls:"b-win",ver:"1.0.6",fmt:"EXE",os:"Windows 10 o 11 (64 bits)",arch:"x86_64 / AMD64",net:"Internet estable",url:"https://www.mediafire.com/file/y8kvjoj9qvkeqbd/AnimesNexoraPlus-PC-Instalador-v1.0.6.exe/file",note:"Requiere DirectX 11 y una gráfica compatible."}
   ],
   paypal: "https://paypal.me/EdwardAlvarado285",
   nequi: "324 169 5286",
@@ -340,7 +340,7 @@ $("#devs").innerHTML = P.map(p => `<article class="dev${p.id === mine ? " hit" :
   <div class="meta"><span>v${esc(p.ver)}</span><span>${esc(p.fmt)}</span></div>
   <ul>${(PERKS[p.id] || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
   ${p.tv ? `<div class="code"><small>Código Downloader</small><b>${esc(CONFIG.downloaderCode)}</b><button type="button" id="cpc">Copiar</button></div>` : ""}
-  <a class="btn ${p.cls}" href="${esc(p.url)}" rel="noopener">${ICON[p.id]}Descargar ${esc(p.fmt)}</a>
+  <a class="btn ${p.cls}" href="${esc(p.url)}" target="_blank" rel="noopener">${ICON[p.id]}Descargar ${esc(p.fmt)}</a>
 </div></article>`).join("");
 $("#cpc").onclick = () => copy(CONFIG.downloaderCode, "Código copiado");
 $("#plats").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); const d = $("#d-" + a.dataset.go); d.scrollIntoView({behavior: "smooth", block: "center"}); d.animate([{transform: "scale(1)"}, {transform: "scale(1.04)"}, {transform: "scale(1)"}], 600); });
