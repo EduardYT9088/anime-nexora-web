@@ -140,7 +140,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(18,11,46,.78);ba
 .arrows{display:flex;gap:8px}
 .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 /* contact */
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.contact .wrap{max-width:760px;text-align:center}.contact .lead{margin-inline:auto}.contact .mail{justify-content:center;max-width:520px;margin-inline:auto}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .mail b{font-size:18px;overflow-wrap:anywhere}
 footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
@@ -275,13 +275,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
       <p style="font-weight:800;color:var(--lan);margin:0">Correo de contacto oficial</p>
       <div class="mail"><b id="mailTxt"></b><button class="btn b-ghost" id="copyMail" type="button">Copiar</button></div>
     </div>
-    <form class="box" id="msgForm" novalidate>
-      <h3>Prepara tu mensaje</h3>
-      <label for="mName">Tu nombre</label><input id="mName" autocomplete="name">
-      <label for="mText">¿Qué ocurre?</label><textarea id="mText" rows="4" placeholder="Describe el problema o tu sugerencia"></textarea>
-      <button class="btn b-pink" type="submit" style="width:100%">Copiar mensaje para enviarlo</button>
-      <p class="note" id="msgNote">Se copia el texto para que lo pegues en un correo a la dirección oficial.</p>
-    </form>
   </div>
 </section>
 </main>
@@ -357,11 +350,6 @@ $("#mailTxt").textContent = CONFIG.email;
 $("#ppTxt").textContent = CONFIG.paypal.replace(/^https?:\/\//, ""); $("#ppLink").href = CONFIG.paypal;
 $("#nqTxt").textContent = CONFIG.nequi; $("#nqCopy").onclick = () => copy(CONFIG.nequi.replace(/\s/g, ""), "Número de Nequi copiado");
 $("#copyMail").onclick = () => copy(CONFIG.email, "Correo copiado");
-$("#msgForm").addEventListener("submit", e => {
-  e.preventDefault(); const t = $("#mText").value.trim();
-  if (!t) { $("#msgNote").textContent = "Escribe primero tu mensaje."; return; }
-  copy(`Para: ${CONFIG.email}\nDe: ${$("#mName").value.trim() || "Usuario"}\n\n${t}`, "Mensaje copiado: pégalo en tu correo");
-});
 
 const menu = $("#menu"), links = $("#links");
 menu.onclick = () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); };
